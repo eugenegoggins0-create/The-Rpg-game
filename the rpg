@@ -1,0 +1,99 @@
+function showTime() {
+	document.getElementById('currentTime').innerHTML = new Date().toUTCString();
+}
+showTime();
+setInterval(function () {
+	showTime();
+}, 1000)
+;body{
+  padding: 25px;
+}
+.title {
+	color: #5C6AC4;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spider-Man Swing Game</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: skyblue;
+    }
+
+    canvas {
+      display: block;
+      background: linear-gradient(to top, #2c3e50, #3498db);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const gravity = 0.6;
+    const jumpPower = -12;
+
+    let spiderMan = {
+      x: 100,
+      y: 300,
+      width: 40,
+      height: 40,
+      color: "red",
+      velocityY: 0,
+      onGround: false
+    };
+
+    let buildings = [];
+    let gameSpeed = 3;
+
+    function createBuilding() {
+      const width = 80;
+      const height = 100 + Math.random() * 150;
+      const x = canvas.width;
+      const y = canvas.height - height;
+      buildings.push({ x, y, width, height });
+    }
+
+    function drawSpiderMan() {
+      ctx.fillStyle = spiderMan.color;
+      ctx.fillRect(spiderMan.x, spiderMan.y, spiderMan.width, spiderMan.height);
+    }
+
+    function drawBuildings() {
+      ctx.fillStyle = "gray";
+      for (let b of buildings) {
+        ctx.fillRect(b.x, b.y, b.width, b.height);
+      }
+    }
+
+    function update() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Update Spider-Man
+      spiderMan.velocityY += gravity;
+      spiderMan.y += spiderMan.velocityY;
+
+      if (spiderMan.y + spiderMan.height >= canvas.height) {
+        spiderMan.y = canvas.height - spiderMan.height;
+        spiderMan.velocityY = 0;
+        spiderMan.onGround = true;
+      } else {
+        spiderMan.onGround = false;
+      }
+
+      // Update buildings
+      for (let b of buildings) {
+        b.x -= gameSpeed;
+      }
+
+      // Remove off-screen buildings
+      buildings = buildings.filter(b => b.x + b.width > 0);
+
+      // Add new buildings
+      if (buildings.length === 0 || buildings[bu]()
